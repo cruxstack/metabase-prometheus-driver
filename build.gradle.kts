@@ -7,7 +7,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    kotlin("jvm") version "2.4.10"
+    kotlin("jvm") version "2.4.21"
 }
 
 group = "io.cruxstack.metabase"
@@ -57,7 +57,7 @@ tasks.processResources {
 dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
     testImplementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
-    testImplementation(platform("org.junit:junit-bom:5.14.4"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
@@ -153,13 +153,13 @@ tasks.jar {
     }
 }
 
-val pluginJar by tasks.registering {
+val pluginJar = tasks.register("pluginJar") {
     group = "build"
     description = "Build the Metabase plugin JAR."
     dependsOn(tasks.jar)
 }
 
-val verifyPluginJar by tasks.registering(VerifyPluginJarTask::class) {
+val verifyPluginJar = tasks.register<VerifyPluginJarTask>("verifyPluginJar") {
     group = "verification"
     description = "Verify the packaged community driver has only expected runtime content."
     dependsOn(tasks.jar)
@@ -167,7 +167,7 @@ val verifyPluginJar by tasks.registering(VerifyPluginJarTask::class) {
     expectedVersion.set(pluginVersion)
 }
 
-val releaseArtifacts by tasks.registering(GenerateReleaseArtifactsTask::class) {
+val releaseArtifacts = tasks.register<GenerateReleaseArtifactsTask>("releaseArtifacts") {
     group = "distribution"
     description = "Create the release JAR, SHA-256 checksum, and CycloneDX SBOM."
     dependsOn(verifyPluginJar)
