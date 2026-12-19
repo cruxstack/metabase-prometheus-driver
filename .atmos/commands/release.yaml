@@ -82,7 +82,7 @@ commands:
         description: Keylessly sign release artifacts with Sigstore
         dependencies:
           tools:
-            sigstore/cosign: "3.1.2"
+            sigstore/cosign: "3.1.7"
         steps:
           - type: shell
             command: |

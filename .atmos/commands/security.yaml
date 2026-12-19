@@ -9,7 +9,7 @@ commands:
         dependencies:
           tools:
             gitleaks/gitleaks: "8.30.1"
-            aquasecurity/trivy: "0.72.0"
+            aquasecurity/trivy: "0.77.0"
         steps:
           - type: shell
             command: |
