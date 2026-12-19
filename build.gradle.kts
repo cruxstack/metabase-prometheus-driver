@@ -7,7 +7,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 group = "io.cruxstack.metabase"
@@ -55,8 +55,8 @@ tasks.processResources {
 }
 
 dependencies {
-    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
-    testImplementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
+    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
+    testImplementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
