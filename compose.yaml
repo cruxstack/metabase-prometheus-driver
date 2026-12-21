@@ -19,7 +19,7 @@ services:
         target: /workspace
 
   mimir:
-    image: grafana/mimir:3.1.4@sha256:ea395743a08cc1f41ede12a7264613cb32f0268bbda6277f12a5929b71625a41
+    image: grafana/mimir:3.2.7@sha256:f040b3af6573f8f84403888ff121b45f0d981369622a5f93740d157367346fa6
     profiles: [demo, integration, compatibility]
     init: true
     command:
@@ -36,7 +36,7 @@ services:
         target: /data
 
   mimir-seed:
-    image: grafana/mimir:3.1.4@sha256:ea395743a08cc1f41ede12a7264613cb32f0268bbda6277f12a5929b71625a41
+    image: grafana/mimir:3.2.7@sha256:f040b3af6573f8f84403888ff121b45f0d981369622a5f93740d157367346fa6
     profiles: [demo]
     init: true
     depends_on:
@@ -53,7 +53,7 @@ services:
       - -usage-stats.enabled=false
 
   prometheus-test:
-    image: prom/prometheus:v3.13.2@sha256:508729e0e2d18e11fd742a5a5ca70e557b940a93948c3c95fd0123a6fd538b69
+    image: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     profiles: [prometheus-test]
     init: true
     command:
@@ -67,7 +67,7 @@ services:
         read_only: true
 
   metabase:
-    image: ${METABASE_IMAGE:-metabase/metabase:v0.63.2@sha256:252f8c9bd56dd21158005675b55876cf9fb838e0a0e0541581af859eafe1f32e}
+    image: ${METABASE_IMAGE:-metabase/metabase:v0.65.9.4@sha256:01a2ae58116243d53aec7989cc51f8d650582ea4c8a9104320f9e3ad2201a031}
     profiles: [demo, compatibility]
     init: true
     environment:
