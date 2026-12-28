@@ -7,7 +7,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 group = "io.cruxstack.metabase"
@@ -25,6 +25,8 @@ kotlin {
         apiVersion.set(KotlinVersion.KOTLIN_2_2)
         allWarningsAsErrors.set(true)
         freeCompilerArgs.add("-Xjdk-release=21")
+        // 2.2 is deprecated but matches the oldest supported Metabase
+        freeCompilerArgs.add("-Xsuppress-version-warnings")
     }
 }
 

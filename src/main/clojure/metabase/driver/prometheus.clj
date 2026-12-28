@@ -147,13 +147,22 @@
   [_driver inner-query]
   (substitute-form inner-query :query))
 
-;; Metabase 0.63 moved native parameter substitution to an MBQL stage method.
+(defn- substitute-in-query
+  [query stage-number]
+  (let [index (if (neg? stage-number)
+                (+ (count (:stages query)) stage-number)
+                stage-number)]
+    (update-in query [:stages index] substitute-form :native)))
+
+;; Metabase 0.63 passes the stage itself; 0.65 passes the query and a stage number.
 ;; Register dynamically so this namespace still loads on Metabase 0.60.
 (when-let [method-var (ns-resolve 'metabase.driver 'substitute-native-parameters-in-stage-method)]
   (let [^clojure.lang.MultiFn method (var-get method-var)]
     (.addMethod method :prometheus
-                (fn [_driver _metadata-providerable stage]
-                  (substitute-form stage :native)))))
+                (fn [_driver query stage-or-number]
+                  (if (int? stage-or-number)
+                    (substitute-in-query query stage-or-number)
+                    (substitute-form stage-or-number :native))))))
 
 (defn- column-metadata
   [column]

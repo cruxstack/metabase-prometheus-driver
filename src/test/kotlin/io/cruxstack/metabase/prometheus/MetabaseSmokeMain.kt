@@ -33,10 +33,6 @@ object MetabaseSmokeMain {
         api.waitUntilHealthy()
 
         val properties = api.getObject("/api/session/properties")
-        val engines = properties["engines"]?.requireObject("Metabase engines")
-            ?: error("Metabase session properties did not contain engines")
-        check(engines["prometheus"] != null) { "Packaged prometheus driver was not registered" }
-
         val hasUserSetup = (properties["has-user-setup"] as? JsonValue.BooleanValue)?.value ?: false
         val session = if (hasUserSetup) {
             api.login()
@@ -45,6 +41,8 @@ object MetabaseSmokeMain {
                 ?: error("Fresh Metabase instance did not expose a setup token")
             api.setup(setupToken)
         }
+        val engines = api.getObject("/api/setting/engines", session)
+        check(engines["prometheus"] != null) { "Packaged prometheus driver was not registered" }
         val databaseId = api.findOrCreateDatabase(session, backendUrl, backendKind)
 
         api.assertCompletedQuery(session, instantQuery(databaseId), expectedMinimumRows = 1)

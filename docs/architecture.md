@@ -28,7 +28,7 @@ Four compatibility-sensitive references are isolated in
 | `metabase.driver.connection/effective-details` | Respect routed and overlaid connection details                  |
 | `metabase.util.log`                            | Use Metabase's structured logging implementation                |
 | `clojure.core.async`                           | React to the query cancellation channel while HTTP is in flight |
-| Dynamic stage substitution method registration | Metabase 0.63 replaced the 0.60 native-parameter method         |
+| Dynamic stage substitution method registration | The native-parameter method changed in Metabase 0.63 and 0.65   |
 
 The stage method is resolved dynamically so one source and one JAR load on both
 supported Metabase versions. Every boundary is exercised by packaged-JAR smoke
