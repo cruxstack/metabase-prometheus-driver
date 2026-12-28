@@ -26,6 +26,10 @@ updates:
     directory: /
     multi-ecosystem-group: dependencies
     patterns: ["*"]
+    # provided by Metabase, so it must match the oldest supported host
+    ignore:
+      - dependency-name: org.jetbrains.kotlin:kotlin-stdlib
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     cooldown:
       default-days: 5
     groups:

@@ -81,8 +81,8 @@ columns, limits and troubleshooting.
 
 ## Compatibility
 
-The same packaged JAR is tested against Metabase `v0.60.3.8` and `v0.63.2`,
-each with Grafana Mimir `3.1.4` and Prometheus `3.13.2`. See
+The same packaged JAR is tested against Metabase `v0.60.3.8` and `v0.65.9.4`,
+each with Grafana Mimir `3.2.7` and Prometheus `3.17.0`. See
 [Compatibility](docs/compatibility.md) for the support policy and
 [Architecture](docs/architecture.md) for the Metabase internals the driver
 depends on.

@@ -27,7 +27,7 @@ import java.util.concurrent.atomic.AtomicLong
 object SyntheticMetabaseContractMain {
     private const val EMAIL = "admin@example.test"
     private const val PASSWORD = "SyntheticContract123!"
-    private const val METABASE_VERSION = "v0.63.2"
+    private const val METABASE_VERSION = "v0.65.9.4"
     private const val FIXTURE_PORT = 18_081
     private const val MAIN_QUERY_TIMEOUT = "750ms"
     private const val CANCELLATION_QUERY_TIMEOUT = "30s"

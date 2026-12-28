@@ -2,13 +2,13 @@
 
 ## Initial Matrix
 
-| Component       | Supported version      |
-| --------------- | ---------------------- |
-| Metabase OSS    | `v0.60.3.8`, `v0.63.2` |
-| Grafana Mimir   | `3.1.4`                |
-| Prometheus      | `3.13.2`               |
-| Driver bytecode | Java 21                |
-| Host Kotlin ABI | Kotlin stdlib 2.2      |
+| Component       | Supported version        |
+| --------------- | ------------------------ |
+| Metabase OSS    | `v0.60.3.8`, `v0.65.9.4` |
+| Grafana Mimir   | `3.2.7`                  |
+| Prometheus      | `3.17.0`                 |
+| Driver bytecode | Java 21                  |
+| Host Kotlin ABI | Kotlin stdlib 2.2        |
 
 `atmos workflow compatibility -f compatibility` tests the same packaged JAR
 against Mimir and Prometheus directly and through each Metabase version. The
