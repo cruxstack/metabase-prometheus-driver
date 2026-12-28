@@ -67,7 +67,7 @@ services:
         read_only: true
 
   metabase:
-    image: ${METABASE_IMAGE:-metabase/metabase:v0.65.9.4@sha256:01a2ae58116243d53aec7989cc51f8d650582ea4c8a9104320f9e3ad2201a031}
+    image: ${METABASE_IMAGE:-metabase/metabase:v0.66.3.1@sha256:061c7cd3301c50fa376006e6622394d2b0df8763475b3245d018aedb1eaf67cc}
     profiles: [demo, compatibility]
     init: true
     environment:

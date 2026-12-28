@@ -57,8 +57,8 @@ tasks.processResources {
 }
 
 dependencies {
-    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
-    testImplementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.0")
+    compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.2.21")
+    testImplementation("org.jetbrains.kotlin:kotlin-stdlib:2.2.21")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
