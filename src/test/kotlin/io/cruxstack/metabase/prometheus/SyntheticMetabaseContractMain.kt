@@ -111,8 +111,10 @@ object SyntheticMetabaseContractMain {
         SyntheticPrometheusFixture(advertisedBackendUrl).use { fixture ->
             api.waitUntilHealthy()
             val properties = api.getObject("/api/session/properties")
-            assertMetabaseVersionAndDriver(properties)
+            assertMetabaseVersion(properties)
             val session = api.createSession(properties)
+            val engines = api.getObject("/api/setting/engines", session)
+            check(engines["prometheus"] != null) { "Packaged prometheus driver was not registered" }
             val databaseId = api.createDatabase(
                 session,
                 "Synthetic Prometheus",
@@ -263,14 +265,11 @@ object SyntheticMetabaseContractMain {
         }
     }
 
-    private fun assertMetabaseVersionAndDriver(properties: JsonValue.ObjectValue) {
+    private fun assertMetabaseVersion(properties: JsonValue.ObjectValue) {
         val version = properties["version"]?.requireObject("Metabase version")
             ?.get("tag")?.requireString("Metabase version tag")
             ?: error("Metabase session properties did not contain a version tag")
         check(version == METABASE_VERSION) { "Expected Metabase $METABASE_VERSION but found $version" }
-        val engines = properties["engines"]?.requireObject("Metabase engines")
-            ?: error("Metabase session properties did not contain engines")
-        check(engines["prometheus"] != null) { "Packaged prometheus driver was not registered" }
     }
 
     private fun fixedInstantQuery(databaseId: Int, promQl: String): Map<String, Any?> = datasetQuery(
